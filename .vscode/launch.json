@@ -244,6 +244,18 @@
             ]
         },
         {
+            "name": "pbp-nfl-ep-xform",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/ep-model/pbp-to-ep-xform.py",
+            "justMyCode": true,
+            "cwd": "${workspaceFolder}/ep-model",
+            "args": [
+                "/fantasy-isync/fantasy-data/historic/nfl/nfl-pbp-export.2010-2025.parquet",
+                "ep-training-data.csv"
+            ]
+        },
+        {
             "name": "venue features",
             "type": "debugpy",
             "request": "launch",
