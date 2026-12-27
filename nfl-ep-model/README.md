@@ -35,10 +35,16 @@ pbp-export.sc nfl.hist.2009-2025.scored.db 2021-2022 \
 
 2. Transform the data to model input data
 ```
-/fantasy-experiments/ep-model/pbp-to-ep-xform.py \
+/fantasy-experiments/nfl-ep-model/pbp-to-ep-xform.py \
     /fantasy/nfl.hist.2009-2025.scored.db \
     /fantasy-isync/fantasy-data/historic/nfl/nfl-pbp-export.2010-2025.parquet \
     ep-training-data.csv --seasons 2010-2025
 ```
 3. Train the model
+```
+/fantasy-experiments/nfl-ep-model/train.py \
+    /fantasy-isync/fantasy-data/historic/nfl/ep-training-data.csv \
+    nfl-ep-model.pkl --fit_time 600
+```
 4. Save the model for use by the platform
+`mv /fantasy-experiments/nfl-ep-model/nfl-ep-model.pkl /fantasy-isync/fantasy-modeling`

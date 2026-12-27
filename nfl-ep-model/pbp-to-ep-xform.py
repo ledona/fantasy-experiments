@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""script to transform play by play export data to EP training data"""
+"""script to transform NFL play by play export data to expected points training data"""
 
 from argparse import ArgumentParser
 from typing import cast

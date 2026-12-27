@@ -244,7 +244,20 @@
             ]
         },
         {
-            "name": "pbp-nfl-ep-xform",
+            "name": "nfl-ep-train",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/nfl-ep-model/train.py",
+            "justMyCode": true,
+            "cwd": "${workspaceFolder}/ep-model",
+            "args": [
+                "/fantasy-isync/fantasy-data/historic/nfl/ep-training-data.csv",
+                "nfl-ep-model.pkl",
+                "--fit_time", "1000"
+            ]
+        },
+        {
+            "name": "nfl-ep-xform",
             "type": "debugpy",
             "request": "launch",
             "program": "${workspaceFolder}/ep-model/pbp-to-ep-xform.py",
