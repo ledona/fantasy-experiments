@@ -2,7 +2,6 @@
 """script to transform NFL play by play export data to expected points training data"""
 
 from argparse import ArgumentParser
-from typing import cast
 
 import pandas as pd
 from fantasy_py import InvalidArgumentsException, db, log
@@ -143,10 +142,10 @@ def _get_xformed_dfs_for_season(season_df: pd.DataFrame, session: Session, seaso
     xformed_dfs: list[pd.DataFrame] = []
     for week in tqdm(season_df.game_number.unique(), desc="weeks", leave=False):
         epoch = NFLDatabaseManager.epoch_for_game_number(int(season), int(week))
-        weather_station = cast(
-            WeatherStation,
+        weather_station = (
             WeatherStation.get_weather_station(NFLDatabaseManager, epoch, readonly_weather=True),
         )
+
         week_df = season_df[season_df.game_number == week]
         for home in tqdm(week_df.home.unique(), desc="games", leave=False):
             game = (

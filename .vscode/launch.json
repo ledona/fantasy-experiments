@@ -251,8 +251,8 @@
             "justMyCode": true,
             "cwd": "${workspaceFolder}/ep-model",
             "args": [
-                "/fantasy-isync/fantasy-data/historic/nfl/ep-training-data.csv",
-                "nfl-ep-model.pkl",
+                "/fantasy-isync/fantasy-data/historic/nfl/ep-training-data.2010-2025.csv",
+                "nfl-ep-model.2010-2025.pkl",
                 "--fit_time", "1000"
             ]
         },
@@ -266,7 +266,7 @@
             "args": [
                 "/fantasy/nfl.hist.2009-2025.scored.db",
                 "/fantasy-isync/fantasy-data/historic/nfl/nfl-pbp-export.2010-2025.parquet",
-                "ep-training-data.csv",
+                "ep-training-data.2010-2025.csv",
                 "--seasons", "2010-2025"
             ]
         },
